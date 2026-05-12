@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>F1 2026 Data Intelligence Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-logo">F1 2026</div>
+    <div class="nav-links">
+      <button class="nav-link active" data-section="overview">Overview</button>
+      <button class="nav-link" data-section="standings">Standings</button>
+      <button class="nav-link" data-section="raceExplorer">Race Explorer</button>
+      <button class="nav-link" data-section="driverCompare">Driver Comparison</button>
+      <button class="nav-link" data-section="trackAnalysis">Track Analysis</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="container">
+    <div class="hero-badge"><span class="dot"></span> 2026 Season In Progress</div>
+    <h1>F1 2026 Data Intelligence <span>Dashboard</span></h1>
+    <p class="hero-sub">OpenF1 + FastF1 + Jolpica powered motorsport analytics</p>
+    <div class="hero-tags">
+      <span class="tag api">OpenF1 API</span>
+      <span class="tag api">FastF1</span>
+      <span class="tag api">Jolpica API</span>
+      <span class="tag" id="generatedAt"></span>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+<!-- OVERVIEW -->
+<section class="section page-section active" id="overview">
+  <div class="section-title">Season Overview</div>
+  <div class="cards-grid mb-24">
+    <div class="stat-card"><div class="stat-icon">&#127937;</div><div class="stat-value" id="statRaces">--</div><div class="stat-label">Races Covered</div></div>
+    <div class="stat-card"><div class="stat-icon">&#128100;</div><div class="stat-value" id="statDrivers">--</div><div class="stat-label">Drivers</div></div>
+    <div class="stat-card"><div class="stat-icon">&#128295;</div><div class="stat-value" id="statTeams">--</div><div class="stat-label">Constructors</div></div>
+    <div class="stat-card"><div class="stat-icon">&#9201;</div><div class="stat-value" id="statLaps">--</div><div class="stat-label">Lap Records</div></div>
+    <div class="stat-card"><div class="stat-icon">&#127780;</div><div class="stat-value" id="statWeather">--</div><div class="stat-label">Weather Records</div></div>
+    <div class="stat-card"><div class="stat-icon">&#9873;</div><div class="stat-value" id="statRC">--</div><div class="stat-label">Race Control Events</div></div>
+  </div>
+  <div class="grid-2 mb-24">
+    <div class="card"><div class="card-title">Constructor Standings</div><div id="overviewConstructorWrap"></div></div>
+    <div class="card"><div class="card-title">Driver Standings</div><div id="overviewDriverWrap"></div></div>
+  </div>
+</section>
+
+<!-- STANDINGS -->
+<section class="section page-section" id="standings">
+  <div class="section-title">2026 Championship Standings</div>
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">Constructor Championship</div>
+      <div id="constructorTableWrap"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Driver Championship</div>
+      <div id="driverTableWrap"></div>
+    </div>
+  </div>
+</section>
+
+<!-- RACE EXPLORER -->
+<section class="section page-section" id="raceExplorer">
+  <div class="section-title">Race Explorer</div>
+  <div class="explorer-controls">
+    <div class="control-group"><span class="control-label">Grand Prix</span><select id="raceSelect"></select></div>
+    <div class="control-group"><span class="control-label">Session</span><select id="sessionSelect"></select></div>
+  </div>
+  <div class="card mb-16"><div class="card-title">Position Timeline</div><div id="positionChartWrap"><div class="chart-container chart-container-lg"><canvas id="positionChart"></canvas></div></div></div>
+  <div class="card mb-16"><div class="card-title">Interval / Gap Chart</div><div id="intervalChartWrap"><div class="chart-container"><canvas id="intervalChart"></canvas></div></div></div>
+  <div class="card mb-16"><div class="card-title">Weather</div><div id="weatherChartWrap"><div class="chart-container"><canvas id="weatherChart"></canvas></div></div></div>
+  <div class="grid-2 mb-16">
+    <div class="card"><div class="card-title">Pit Stops</div><div id="pitTableWrap"></div></div>
+    <div class="card"><div class="card-title">Tyre Stints</div><div id="tyreTableWrap"></div></div>
+  </div>
+  <div class="card mb-16"><div class="card-title">Driver Speed Summary</div><div id="speedSummaryWrap"></div></div>
+  <div class="card"><div class="card-title">Race Control Messages</div><div id="rcTableWrap"></div></div>
+</section>
+
+<!-- DRIVER COMPARISON -->
+<section class="section page-section" id="driverCompare">
+  <div class="section-title">Driver Comparison</div>
+  <div class="explorer-controls mb-24">
+    <div class="control-group"><span class="control-label">Driver A</span><select id="driverA"></select></div>
+    <div class="control-group"><span class="control-label">Driver B</span><select id="driverB"></select></div>
+  </div>
+  <div id="compareContent"></div>
+</section>
+
+<!-- TRACK ANALYSIS -->
+<section class="section page-section" id="trackAnalysis">
+  <div class="section-title">Track Analysis</div>
+  <div class="explorer-controls mb-24">
+    <div class="control-group"><span class="control-label">Round</span><select id="trackRoundSelect"></select></div>
+  </div>
+  <div class="card mb-16"><div class="card-title">Track Maps</div><div class="track-map-grid" id="trackMapsGrid"></div></div>
+  <div class="card"><div class="card-title">Driver Speed Summary Table</div><div id="cornerTableWrap"></div></div>
+</section>
+
+</div>
+
+<div class="container" id="dataStatus"></div>
+
+<footer class="footer">
+  <p>F1 2026 Data Intelligence Dashboard &mdash; Data sourced from OpenF1, FastF1 &amp; Jolpica APIs. For analytical purposes only.</p>
+</footer>
+
+<script src="app.js?v=4"></script>
+</body>
+</html>
